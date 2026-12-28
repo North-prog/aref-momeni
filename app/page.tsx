@@ -9,8 +9,7 @@ export default async function Home() {
   const [products, collections, settings] = await Promise.all([getProducts(), getCollections(), getSettings()]);
   return (
     <>
-      <p className="bg-ink py-2 text-center text-sm text-paper">Preview store: products and prices are samples</p>
-      <Header />
+      <Header overlay />
       <main>
         <Stage />
         <section id="collections" className="collections"><div className="track">
