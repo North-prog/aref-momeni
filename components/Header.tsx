@@ -1,8 +1,7 @@
 import { categories } from "@/data/mock";
-
-export function Header({ overlay = false }: { overlay?: boolean }) {
+export function Header() {
   return (
-    <header className={overlay ? "home-header wrap py-5" : "wrap py-5"}>
+    <header className="wrap py-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a href="/" className="font-display text-2xl tracking-[0.18em]">AREF MOMENI</a>
         <nav className="flex gap-6"><a href="/shop">Shop</a><a href="/#collections">Collections</a><a href="/#about">About</a></nav>

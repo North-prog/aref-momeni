@@ -5,9 +5,6 @@ import { loadCart, saveCart } from "@/services/cart-service";
 
 export function Shop({ products, full = false, initial = "All" }: { products: Product[]; full?: boolean; initial?: string }) {
   const [cat, setCat] = useState(initial);
-  const [currency, setCurrency] = useState("EUR");
-  useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(v => { if (v?.currency) setCurrency(v.currency); }).catch(() => {}); }, []);
-  const symbol = currency === "USD" ? "$" : currency === "EUR" ? "€" : currency === "IRR" ? "R" : "T";
   const [kind, setKind] = useState("All");
   const [q, setQ] = useState("");
   const [size, setSize] = useState("All");
@@ -59,7 +56,7 @@ export function Shop({ products, full = false, initial = "All" }: { products: Pr
         <div className="filters">
           <input type="search" aria-label="Search products" placeholder="Search products" value={q} onChange={(e) => setQ(e.target.value)} />
           <label>Size <select value={size} onChange={(e) => setSize(e.target.value)}>{["All", "S", "M", "L", "XL"].map((x) => <option key={x}>{x}</option>)}</select></label>
-          <label>Up to {symbol}{max} <input type="range" min={40} max={400} step={10} value={max} onChange={(e) => setMax(+e.target.value)} /></label>
+          <label>Up to €{max} <input type="range" min={40} max={400} step={10} value={max} onChange={(e) => setMax(+e.target.value)} /></label>
           <label>Sort <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
           <button className="chip" aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)}>Wishlist ({saved.length})</button>
         </div>
@@ -72,7 +69,7 @@ export function Shop({ products, full = false, initial = "All" }: { products: Pr
               <img src={p.images[0]} alt={p.name} loading="lazy" width={800} height={1000} />
               <img src={p.images[1]} alt="" loading="lazy" width={800} height={1000} />
             </div>
-            <div className="flex justify-between pt-3"><h3>{p.name}</h3><span>{symbol}{p.price}</span></div>
+            <div className="flex justify-between pt-3"><h3>{p.name}</h3><span>€{p.price}</span></div>
             <div className="flex gap-2 pt-2" role="group" aria-label={`Add ${p.name} to bag`}>
               <button className="size px-2" onClick={() => setView(p)}>View</button>
               <button className="size" aria-label={`Wishlist ${p.name}`} aria-pressed={saved.includes(p.id)} onClick={() => toggleSaved(p.id)}>{saved.includes(p.id) ? "♥" : "♡"}</button>
@@ -88,7 +85,7 @@ export function Shop({ products, full = false, initial = "All" }: { products: Pr
           <button className="size px-3" onClick={() => quick.current?.close()}>Close</button>
           <img src={view.images[0]} alt={view.name} />
           <h3 className="text-2xl">{view.name}</h3>
-          <p>{symbol}{view.price}, {view.sub ?? view.category}. Sample product; final details to come.</p>
+          <p>€{view.price}, {view.sub ?? view.category}. Sample product; final details to come.</p>
           <div className="flex gap-2 pt-3">{view.sizes.map((s) => <button key={s} className="size" onClick={() => { change(view.id, s, 1); quick.current?.close(); dialog.current?.showModal(); }}>{s}</button>)}</div>
         </>}
       </dialog>
@@ -98,14 +95,14 @@ export function Shop({ products, full = false, initial = "All" }: { products: Pr
         {items.map((i) => (
           <div key={i.productId + i.size} className="flex gap-4 border-b border-current/15 py-4">
             <img src={i.p.images[0]} alt="" width={64} height={80} />
-            <div className="grow"><p>{i.p.name}, {i.size}</p><p>{symbol}{i.p.price * i.qty}</p></div>
+            <div className="grow"><p>{i.p.name}, {i.size}</p><p>€{i.p.price * i.qty}</p></div>
             <button className="size" aria-label="Decrease quantity" onClick={() => change(i.productId, i.size, -1)}>−</button>
             <span className="self-center">{i.qty}</span>
             <button className="size" aria-label="Increase quantity" onClick={() => change(i.productId, i.size, 1)}>+</button>
             <button onClick={() => change(i.productId, i.size, -i.qty)}>Remove</button>
           </div>
         ))}
-        {items.length > 0 && <><p className="flex justify-between py-6 text-lg"><span>Subtotal</span><span>{symbol}{total}</span></p><button className="cta w-full" disabled>Checkout opens later</button></>}
+        {items.length > 0 && <><p className="flex justify-between py-6 text-lg"><span>Subtotal</span><span>€{total}</span></p><button className="cta w-full" disabled>Checkout opens later</button></>}
       </dialog>
     </section>
   );
