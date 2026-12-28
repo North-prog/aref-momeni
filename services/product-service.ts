@@ -3,9 +3,10 @@ import { resolveImage } from "@/lib/image-store";
 
 export const getProducts = async () => Promise.all(products.map(async product => ({
   ...product,
-  images: await Promise.all(product.images.map((image, index) =>
-    resolveImage(`product-${product.id}-${index}`, image)
-  ))
+  images: [
+    await resolveImage(`product-${product.id}-0`, product.images[0]),
+    await resolveImage(`product-${product.id}-1`, product.images[1])
+  ] as [string, string]
 })));
 
 export const getCollections = async () => Promise.all(collections.map(async collection => ({
