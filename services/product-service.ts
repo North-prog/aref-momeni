@@ -1,4 +1,3 @@
-import { collections, products } from "@/data/mock";
-// Replace these bodies with API calls when the backend exists.
-export const getProducts = async () => products;
-export const getCollections = async () => collections;
+import { readStore } from "@/lib/store";
+export const getProducts=async()=> (await readStore()).products;
+export const getCollections=async()=> (await readStore()).collections;

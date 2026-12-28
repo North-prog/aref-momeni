@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aref-momeni",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "kv_namespaces": [
+    { "binding": "STORE_KV", "id": "55207f42bdcc43abbac2ab0a21fca456" }
+  ],
+  "observability": { "enabled": true }
+}
